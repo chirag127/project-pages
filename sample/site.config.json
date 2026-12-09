@@ -1,0 +1,142 @@
+{
+  "$schema": "../schema/site.config.schema.json",
+  "site": {
+    "title": "Sample projects",
+    "description": "A sample combined site with one project of every type.",
+    "url": "https://project-pages-sample.pages.dev",
+    "repoUrl": "https://github.com/chirag127/project-pages",
+    "newsDir": "news"
+  },
+  "projects": [
+    {
+      "slug": "tab-tidy",
+      "name": "Tab Tidy",
+      "type": "extension",
+      "repoUrl": "https://github.com/chirag127/tab-tidy",
+      "summary": "Groups and closes duplicate browser tabs with one click.",
+      "storeLinks": [
+        { "store": "chrome", "label": "Chrome Web Store", "url": "https://chromewebstore.google.com/detail/example" },
+        {
+          "store": "edge",
+          "label": "Microsoft Edge Add-ons",
+          "url": "https://microsoftedge.microsoft.com/addons/detail/example"
+        },
+        { "store": "firefox", "label": "Firefox Add-ons", "url": "https://addons.mozilla.org/firefox/addon/example/" }
+      ],
+      "screenshots": [
+        {
+          "src": "screenshots/popup.png",
+          "alt": "The Tab Tidy popup with a list of duplicate tabs",
+          "caption": "The popup lists duplicate tabs."
+        }
+      ],
+      "changelogFile": "changelogs/tab-tidy.md",
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "dataCollected": [],
+        "dataStored": [{ "data": "Your settings", "location": "Browser sync storage on your device" }],
+        "dataSent": [],
+        "retention": "Settings stay until you remove the extension.",
+        "permissions": [
+          { "name": "tabs", "reason": "Reads tab URLs to find duplicates." },
+          { "name": "storage", "reason": "Saves your settings." }
+        ]
+      },
+      "details": { "features": ["Find duplicate tabs", "Close them in one click"] }
+    },
+    {
+      "slug": "plain-reader",
+      "name": "Plain Reader",
+      "type": "userscript",
+      "repoUrl": "https://github.com/chirag127/plain-reader",
+      "summary": "Removes clutter from article pages on news sites.",
+      "install": { "url": "https://greasyfork.org/scripts/example" },
+      "changelogFile": "changelogs/plain-reader.md",
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "dataCollected": [],
+        "dataStored": [],
+        "dataSent": [],
+        "retention": "No data is kept.",
+        "permissions": [{ "name": "GM_addStyle", "reason": "Adds the reading styles to the page." }]
+      },
+      "details": { "supportedSites": ["example.com", "news.example.org"] }
+    },
+    {
+      "slug": "repo-sweep",
+      "name": "repo-sweep",
+      "type": "cli",
+      "repoUrl": "https://github.com/chirag127/repo-sweep",
+      "summary": "Finds stale branches and large files in Git repos.",
+      "install": { "commands": [{ "label": "With npm", "command": "npm install -g repo-sweep" }] },
+      "changelogFile": "changelogs/repo-sweep.md",
+      "docsDir": "docs/cli",
+      "details": { "commands": [{ "name": "scan", "summary": "Scan a repo and print a report." }] }
+    },
+    {
+      "slug": "tiny-result",
+      "name": "tiny-result",
+      "type": "library",
+      "repoUrl": "https://github.com/chirag127/tiny-result",
+      "summary": "A small Result type for TypeScript.",
+      "install": { "commands": [{ "command": "npm install tiny-result" }] },
+      "storeLinks": [{ "store": "npm", "label": "npm package", "url": "https://www.npmjs.com/package/tiny-result" }]
+    },
+    {
+      "slug": "ak-sample-plugin",
+      "name": "Sample agent plugin",
+      "type": "plugin",
+      "repoUrl": "https://github.com/chirag127/sample-agent-plugin",
+      "summary": "Skills and agents for reviewing code changes.",
+      "install": { "commands": [{ "command": "claude plugin install ak-sample@agent-plugins" }] },
+      "details": { "skills": [{ "name": "review-code-changes", "summary": "Review the current diff." }] }
+    },
+    {
+      "slug": "unit-calc",
+      "name": "Unit Calc",
+      "type": "webapp",
+      "repoUrl": "https://github.com/chirag127/unit-calc",
+      "summary": "Converts units in the browser. Works offline.",
+      "homepage": "https://unit-calc.pages.dev",
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "dataCollected": [],
+        "dataStored": [{ "data": "Recent conversions", "location": "Local storage in your browser" }],
+        "dataSent": "needs review",
+        "retention": "Recent conversions stay until you clear site data.",
+        "permissions": []
+      }
+    },
+    {
+      "slug": "step-log",
+      "name": "Step Log",
+      "type": "android",
+      "repoUrl": "https://github.com/chirag127/step-log",
+      "summary": "Counts steps on your phone with no account.",
+      "storeLinks": [
+        {
+          "store": "github",
+          "label": "Download the APK from GitHub Releases",
+          "url": "https://github.com/chirag127/step-log/releases"
+        }
+      ],
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "dataCollected": [{ "data": "Step counts", "purpose": "Show your daily steps." }],
+        "dataStored": [{ "data": "Step counts", "location": "App storage on your phone" }],
+        "dataSent": [],
+        "retention": "needs review",
+        "permissions": [{ "name": "ACTIVITY_RECOGNITION", "reason": "Reads the step sensor." }]
+      }
+    },
+    {
+      "slug": "quiet-web-list",
+      "name": "Quiet Web List",
+      "type": "data",
+      "repoUrl": "https://github.com/chirag127/quiet-web-list",
+      "summary": "A filter list that hides cookie banners and newsletter pop-ups.",
+      "changelogFile": "changelogs/quiet-web-list.md",
+      "details": { "subscribeUrl": "https://raw.githubusercontent.com/chirag127/quiet-web-list/main/list.txt" }
+    }
+  ]
+}

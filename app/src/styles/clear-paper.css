@@ -1,0 +1,123 @@
+/*
+ * Clear Paper theme for Starlight. Light only.
+ * Written from the locked Clear Paper values (2026-12-09) because the official
+ * generated file clear-paper/web/starlight-theme.css did not exist yet.
+ * Replace it with `npm run sync-theme` once that file is published.
+ *
+ * Both data-theme values map to the same light palette, so the site stays
+ * light with or without JavaScript.
+ */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"],
+[data-theme] ::backdrop {
+  color-scheme: light;
+
+  --cp-background: #faf7f0;
+  --cp-foreground: #1a1713;
+  --cp-card: #fffdf8;
+  --cp-muted: #f1ebdd;
+  --cp-muted-text: #4e473d;
+  --cp-accent: #e9e1d0;
+  --cp-primary: #2f5fd0;
+  --cp-primary-hover: #1f45a8;
+  --cp-focus: #1f45a8;
+  --cp-border: #cfc6b4;
+  --cp-border-control: #8c8373;
+  --cp-success: #1e6b3a;
+  --cp-warning: #8a4a00;
+  --cp-error: #a11d1d;
+  --cp-info: #0b5d7a;
+
+  --cp-font-body:
+    "Atkinson Hyperlegible Next", "Noto Sans Devanagari", "Noto Sans Oriya", Verdana, system-ui, sans-serif;
+  --cp-font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --sl-font: var(--cp-font-body);
+  --sl-font-mono: var(--cp-font-mono);
+  --sl-text-body: 1.25rem;
+  --sl-line-height: 1.7;
+
+  /* Starlight scale: "white" is the strongest text, "black" is the page. */
+  --sl-color-white: var(--cp-foreground);
+  --sl-color-gray-1: var(--cp-foreground);
+  --sl-color-gray-2: var(--cp-foreground);
+  --sl-color-gray-3: var(--cp-muted-text);
+  --sl-color-gray-4: var(--cp-border-control);
+  --sl-color-gray-5: var(--cp-border);
+  --sl-color-gray-6: var(--cp-muted);
+  --sl-color-gray-7: var(--cp-card);
+  --sl-color-black: var(--cp-background);
+
+  --sl-color-accent-low: var(--cp-accent);
+  --sl-color-accent: var(--cp-primary);
+  --sl-color-accent-high: var(--cp-primary-hover);
+
+  --sl-color-text: var(--cp-foreground);
+  --sl-color-text-accent: var(--cp-primary);
+  --sl-color-text-invert: var(--cp-card);
+  --sl-color-bg: var(--cp-background);
+  --sl-color-bg-nav: var(--cp-background);
+  --sl-color-bg-sidebar: var(--cp-background);
+  --sl-color-bg-inline-code: var(--cp-muted);
+  --sl-color-bg-accent: var(--cp-primary);
+  --sl-color-hairline-light: var(--cp-border);
+  --sl-color-hairline: var(--cp-border);
+  --sl-color-hairline-shade: var(--cp-border);
+  --sl-color-backdrop-overlay: var(--cp-accent);
+
+  /* Status colours for asides and badges. */
+  --sl-color-blue-low: var(--cp-muted);
+  --sl-color-blue: var(--cp-info);
+  --sl-color-blue-high: var(--cp-info);
+  --sl-color-green-low: var(--cp-muted);
+  --sl-color-green: var(--cp-success);
+  --sl-color-green-high: var(--cp-success);
+  --sl-color-orange-low: var(--cp-muted);
+  --sl-color-orange: var(--cp-warning);
+  --sl-color-orange-high: var(--cp-warning);
+  --sl-color-red-low: var(--cp-muted);
+  --sl-color-red: var(--cp-error);
+  --sl-color-red-high: var(--cp-error);
+  --sl-color-purple-low: var(--cp-muted);
+  --sl-color-purple: var(--cp-primary-hover);
+  --sl-color-purple-high: var(--cp-primary-hover);
+}
+
+body {
+  background-color: var(--cp-background);
+  color: var(--cp-foreground);
+}
+
+/* Links: no underline at rest, underline on hover and focus. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--cp-primary);
+  text-decoration: none;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover,
+.sl-markdown-content a:not(:where(.not-content *)):focus-visible {
+  color: var(--cp-primary-hover);
+  text-decoration: underline;
+}
+
+/* Focus ring: 2px with offset, never removed. */
+:focus-visible {
+  outline: 2px solid var(--cp-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--cp-accent);
+  color: var(--cp-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/chirag127/project-pages/main/schema/site.config.schema.json",
+  "title": "Project pages site config",
+  "description": "site.config.json in a target repo. One file describes one combined site with a page set per project.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["site", "projects"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "site": { "$ref": "#/$defs/site" },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/project" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https?://\\S+$" },
+    "httpsUrl": { "type": "string", "pattern": "^https://\\S+$" },
+    "repoPath": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path relative to the repo root, with forward slashes. It may not leave the repo."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "A date as YYYY-MM-DD. It is shown as written, never computed."
+    },
+    "needsReview": {
+      "type": "string",
+      "const": "needs review",
+      "description": "Use this when the value has not been checked against the real code. The page shows a visible notice."
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "description"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" },
+        "url": {
+          "$ref": "#/$defs/httpsUrl",
+          "description": "Public URL of the site. Used for the sitemap and robots.txt."
+        },
+        "repoUrl": {
+          "$ref": "#/$defs/httpsUrl",
+          "description": "Repo that holds this site.config.json. Shown as the GitHub link in the header."
+        },
+        "newsDir": {
+          "$ref": "#/$defs/repoPath",
+          "description": "Folder of Markdown news posts. When set, starlight-blog adds a News section at /news/."
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "name", "type", "repoUrl", "summary"],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "URL folder for this project, for example tab-tidy."
+        },
+        "name": { "$ref": "#/$defs/text" },
+        "type": {
+          "enum": ["extension", "userscript", "cli", "library", "plugin", "webapp", "android", "data"]
+        },
+        "repoUrl": { "$ref": "#/$defs/httpsUrl" },
+        "summary": { "$ref": "#/$defs/text" },
+        "path": {
+          "$ref": "#/$defs/repoPath",
+          "description": "Project folder inside an umbrella repo. Templates read manifests from here."
+        },
+        "homepage": { "$ref": "#/$defs/url" },
+        "license": {
+          "$ref": "#/$defs/text",
+          "description": "SPDX license name. Defaults to MIT."
+        },
+        "storeLinks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/storeLink" }
+        },
+        "install": { "$ref": "#/$defs/install" },
+        "screenshots": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/screenshot" }
+        },
+        "changelogFile": { "$ref": "#/$defs/repoPath" },
+        "docsDir": { "$ref": "#/$defs/repoPath" },
+        "legal": { "$ref": "#/$defs/legal" },
+        "details": {
+          "type": "object",
+          "description": "Type-specific data. Each template in src/templates/<type>/ documents its own shape."
+        }
+      }
+    },
+    "storeLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["store", "label", "url"],
+      "properties": {
+        "store": {
+          "$ref": "#/$defs/text",
+          "description": "Store id, for example chrome, edge, firefox, greasyfork, npm, play, fdroid or github."
+        },
+        "label": { "$ref": "#/$defs/text" },
+        "url": { "$ref": "#/$defs/httpsUrl" }
+      }
+    },
+    "install": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["command"],
+            "properties": {
+              "label": { "$ref": "#/$defs/text" },
+              "command": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "url": { "$ref": "#/$defs/url" },
+        "notes": { "$ref": "#/$defs/text" }
+      }
+    },
+    "screenshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt"],
+      "properties": {
+        "src": {
+          "$ref": "#/$defs/text",
+          "description": "Repo-relative image path, or an https URL."
+        },
+        "alt": { "$ref": "#/$defs/text" },
+        "caption": { "$ref": "#/$defs/text" }
+      }
+    },
+    "legal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lastUpdated", "dataCollected", "dataStored", "dataSent", "retention", "permissions"],
+      "properties": {
+        "lastUpdated": { "$ref": "#/$defs/date" },
+        "contact": {
+          "$ref": "#/$defs/httpsUrl",
+          "description": "Defaults to the repo's GitHub issues URL."
+        },
+        "dataCollected": {
+          "anyOf": [
+            { "$ref": "#/$defs/needsReview" },
+            { "type": "array", "items": { "$ref": "#/$defs/collectedItem" } }
+          ]
+        },
+        "dataStored": {
+          "anyOf": [{ "$ref": "#/$defs/needsReview" }, { "type": "array", "items": { "$ref": "#/$defs/storedItem" } }]
+        },
+        "dataSent": {
+          "anyOf": [{ "$ref": "#/$defs/needsReview" }, { "type": "array", "items": { "$ref": "#/$defs/sentItem" } }]
+        },
+        "retention": {
+          "anyOf": [{ "$ref": "#/$defs/needsReview" }, { "$ref": "#/$defs/text" }]
+        },
+        "permissions": {
+          "anyOf": [
+            { "$ref": "#/$defs/needsReview" },
+            { "type": "array", "items": { "$ref": "#/$defs/permissionItem" } }
+          ]
+        },
+        "notes": { "$ref": "#/$defs/text" }
+      }
+    },
+    "collectedItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data", "purpose"],
+      "properties": {
+        "data": { "$ref": "#/$defs/text" },
+        "purpose": { "$ref": "#/$defs/text" }
+      }
+    },
+    "storedItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data", "location"],
+      "properties": {
+        "data": { "$ref": "#/$defs/text" },
+        "location": { "$ref": "#/$defs/text" }
+      }
+    },
+    "sentItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data", "recipient", "purpose"],
+      "properties": {
+        "data": { "$ref": "#/$defs/text" },
+        "recipient": { "$ref": "#/$defs/text" },
+        "purpose": { "$ref": "#/$defs/text" }
+      }
+    },
+    "permissionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "reason"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "reason": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}
