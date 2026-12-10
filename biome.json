@@ -23,7 +23,7 @@
       "includes": ["**/*.astro"],
       "linter": {
         "rules": {
-          "correctness": { "noUnusedVariables": "off" }
+          "correctness": { "noUnusedVariables": "off", "noUnusedImports": "off" }
         }
       }
     }

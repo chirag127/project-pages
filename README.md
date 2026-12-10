@@ -31,6 +31,21 @@ Options:
 - `--out <dist>`: output folder for the built site (default `dist`).
 - `--config <file>`: config path (default `<repo>/site.config.json`).
 - `--keep`: keep the generated Astro project in `.build/` for debugging.
+- `--strict-links`: fail the build when an internal link is broken.
+
+Set `GITHUB_TOKEN` to add GitHub releases to changelogs and a roadmap page from open milestones and issues. The deploy workflow passes its own read-only token.
+
+## What every site gets
+
+Default Starlight theme with its light and dark switch, Pagefind search, a multi-level sidebar with count and version badges, table of contents, prev and next links, "Edit page" links to GitHub, "Last updated" dates from Git, a 404 page, a sitemap, and `robots.txt`.
+
+Site pages: a home page with a hero, cards and a project catalogue with search and type filter, `/projects/` (all projects by type), `/compare/` (projects side by side) and `/changelog/` (releases across all projects).
+
+Plugins: `starlight-links-validator`, `starlight-image-zoom`, `starlight-llms-txt` (when `site.url` is set) and `starlight-blog` (when `site.newsDir` is set).
+
+Extra project pages, each only when the repo has the data: features, usage, configuration, FAQ and troubleshooting (from README sections), changelog (from the changelog file, GitHub releases or Git tags), roadmap (open milestones and issues), source code (a file tree of tracked files) and support.
+
+Set `site.base` (for example `/userscripts`) to serve the site under a sub path. All links and assets follow it.
 
 ## Config schema
 

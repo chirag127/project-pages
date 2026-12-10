@@ -49,6 +49,12 @@
           "$ref": "#/$defs/httpsUrl",
           "description": "Repo that holds this site.config.json. Shown as the GitHub link in the header."
         },
+        "base": {
+          "type": "string",
+          "pattern": "^(/[A-Za-z0-9._~-]+)*/?$",
+          "minLength": 1,
+          "description": "Path the site is served under, for example /userscripts for https://oriz.in/userscripts/. Default: the site root."
+        },
         "newsDir": {
           "$ref": "#/$defs/repoPath",
           "description": "Folder of Markdown news posts. When set, starlight-blog adds a News section at /news/."

@@ -27,7 +27,16 @@
 import { basename } from 'node:path';
 import { aside, escapeMd, mdLink } from '../../build/markdown.ts';
 import { TYPE_LABELS } from '../../config/types.ts';
-import { changelogPage, docsPages, pageUrl, privacyPage, resolveInRepo, supportUrl, termsPage } from '../shared.ts';
+import {
+  assetUrl,
+  changelogPage,
+  docsPages,
+  pageUrl,
+  privacyPage,
+  resolveInRepo,
+  supportUrl,
+  termsPage,
+} from '../shared.ts';
 import type { PageAsset, PageSpec, TemplateContext } from '../types.ts';
 import { type ExtensionDetails, readExtensionDetails } from './details.ts';
 import { type ManifestInfo, readManifest } from './manifest.ts';
@@ -96,7 +105,7 @@ function screenshots(ctx: TemplateContext): { shots: Shot[]; assets: PageAsset[]
     const from = resolveInRepo(ctx.repoRoot, shot.src);
     const to = `${ctx.project.slug}/screenshots/${index + 1}-${basename(from)}`;
     assets.push({ from, to });
-    return { src: encodeURI(`/${to}`), alt: shot.alt, caption: shot.caption };
+    return { src: encodeURI(assetUrl(ctx, to)), alt: shot.alt, caption: shot.caption };
   });
   return { shots, assets };
 }

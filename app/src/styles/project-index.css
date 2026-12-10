@@ -1,4 +1,18 @@
-/* Home page project list. Layout only; colours come from Starlight's own variables, so light and dark both work. */
+/* Layout only. Colours come from Starlight's own variables, so light and dark both work. */
+
+/* Badges use the body font, not Starlight's default code font. */
+.sl-badge {
+  font-family: var(--__sl-font);
+}
+
+/* Wide tables (compare, all projects) scroll inside the page on small screens. */
+.sl-markdown-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Home page project list. */
 .pp-index {
   margin-block-start: 2rem;
 }
@@ -19,6 +33,11 @@
 .pp-types legend {
   font-weight: 600;
   color: var(--sl-color-white);
+}
+
+.pp-field input::placeholder {
+  color: var(--sl-color-gray-3);
+  opacity: 1;
 }
 
 .pp-field input {
@@ -116,13 +135,16 @@
   text-decoration: underline;
 }
 
-.pp-card-type {
-  display: inline-block;
-  margin: 0;
-  padding: 0.125rem 0.5rem;
-  color: var(--sl-color-white);
-  background-color: var(--sl-color-gray-6);
-  border-radius: 0.25rem;
+.pp-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.25rem 0 0;
+}
+
+.pp-card-updated {
+  margin: 0.5rem 0 0;
+  color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
 }
 

@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { parse } from 'yaml';
+import { withBase } from '../build/base.ts';
 import { escapeMd, mdLink, splitFrontmatter, takeH1 } from '../build/markdown.ts';
 import { TYPE_LABELS } from '../config/types.ts';
 import { contactUrl, renderPrivacy, renderTerms } from '../legal/render.ts';
@@ -28,7 +29,13 @@ export function readRepoFile(ctx: TemplateContext, path: string): string | undef
 
 /** Site URL of a page in this project, for example /tab-tidy/install/. */
 export function pageUrl(ctx: TemplateContext, slug: string): string {
-  return slug === '' ? `/${ctx.project.slug}/` : `/${ctx.project.slug}/${slug}/`;
+  const path = slug === '' ? `/${ctx.project.slug}/` : `/${ctx.project.slug}/${slug}/`;
+  return withBase(ctx.site.base, path);
+}
+
+/** Public URL of a copied asset, respecting site.base. */
+export function assetUrl(ctx: TemplateContext, to: string): string {
+  return withBase(ctx.site.base, `/${to.replace(/^\/+/, '')}`);
 }
 
 /** The repo's GitHub issues URL, or legal.contact when set. */
@@ -99,7 +106,7 @@ export function screenshotsMarkdown(ctx: TemplateContext): { body: string; asset
       const name = `${index + 1}-${basename(from)}`;
       const to = `${ctx.project.slug}/screenshots/${name}`;
       assets.push({ from, to });
-      src = `/${to}`;
+      src = assetUrl(ctx, to);
     }
     const image = `![${escapeMd(shot.alt)}](${encodeURI(src)})`;
     return shot.caption ? `${image}\n\n${escapeMd(shot.caption)}` : image;
@@ -122,6 +129,7 @@ export function changelogPage(ctx: TemplateContext, order = 80): PageSpec | unde
     description: `Changes in each release of ${ctx.project.name}.`,
     order,
     body: body.trim() === '' ? 'No releases yet.\n' : body,
+    sourceFile: resolveInRepo(ctx.repoRoot, file),
   };
 }
 
@@ -183,6 +191,7 @@ export function docsPages(ctx: TemplateContext, order = 50): PageSpec[] {
       order: order + index,
       body: pageBody,
       frontmatter: fields,
+      sourceFile: file,
     } satisfies PageSpec;
   });
 }
@@ -209,7 +218,7 @@ export function termsPage(ctx: TemplateContext, order = 91): PageSpec | undefine
     title: 'Terms of use',
     description: `Terms for using ${ctx.project.name}.`,
     order,
-    body: renderTerms(ctx.project, legal),
+    body: renderTerms(ctx.project, legal, ctx.site.base),
   };
 }
 

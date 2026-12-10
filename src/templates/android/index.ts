@@ -31,6 +31,7 @@ import { basename, relative } from 'node:path';
 import { aside, escapeMd, mdLink } from '../../build/markdown.ts';
 import { isNeedsReview, type PermissionItem, type StoreLink, TYPE_LABELS } from '../../config/types.ts';
 import {
+  assetUrl,
   changelogPage,
   docsPages,
   pageUrl,
@@ -295,7 +296,7 @@ function screenshotsPage(ctx: TemplateContext): PageSpec {
       const from = resolveInRepo(ctx.repoRoot, shot.src);
       const to = `${project.slug}/screenshots/${index + 1}-${basename(from)}`;
       assets.push({ from, to });
-      src = `/${to}`;
+      src = assetUrl(ctx, to);
     }
     return card(shot.caption ?? `Screenshot ${index + 1}`, figure(encodeURI(src), shot.alt), 'seti:image');
   });

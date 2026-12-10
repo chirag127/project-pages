@@ -3,6 +3,7 @@ import { basename, join } from 'node:path';
 import { aside, escapeMd, mdLink } from '../../build/markdown.ts';
 import type { ProjectConfig } from '../../config/types.ts';
 import {
+  assetUrl,
   changelogPage,
   docsPages,
   pageUrl,
@@ -461,7 +462,7 @@ function screenshotsPage(ctx: TemplateContext): PageSpec | undefined {
       const from = resolveInRepo(ctx.repoRoot, shot.src);
       const to = `${ctx.project.slug}/screenshots/${index + 1}-${basename(from)}`;
       assets.push({ from, to });
-      src = encodeURI(`/${to}`);
+      src = encodeURI(assetUrl(ctx, to));
     }
     const caption = shot.caption ? `<figcaption>${jsxText(shot.caption)}</figcaption>` : '';
     return `<figure>\n<img ${attr('src', src)} ${attr('alt', shot.alt)} loading="lazy" decoding="async" />\n${caption}\n</figure>`;

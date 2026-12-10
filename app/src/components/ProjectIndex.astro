@@ -1,8 +1,9 @@
 ---
 /**
- * Home page list of every project, with a type filter and a text search.
+ * Home page catalogue of every project, with a type filter and a text search.
  * Without JavaScript the filters stay hidden and every project is listed.
  */
+import { Badge } from '@astrojs/starlight/components';
 import data from '../data/projects.json';
 
 interface Item {
@@ -12,6 +13,8 @@ interface Item {
   typeLabel: string;
   summary: string;
   href: string;
+  version?: string;
+  updated?: string;
 }
 interface TypeCount {
   type: string;
@@ -28,28 +31,37 @@ const noun = total === 1 ? 'project' : 'projects';
   <form class="pp-filters" role="search" aria-label="Filter projects" data-pp-form hidden>
     <div class="pp-field">
       <label for="pp-search">Search projects</label>
-      <input id="pp-search" name="q" type="search" autocomplete="off" aria-describedby="pp-search-hint" />
+      <input
+        id="pp-search"
+        name="q"
+        type="search"
+        autocomplete="off"
+        placeholder="Type a name or a word, for example: copy"
+        aria-describedby="pp-search-hint"
+      />
       <p id="pp-search-hint" class="pp-hint">Matches project names and summaries.</p>
     </div>
-    <fieldset class="pp-types">
-      <legend>Project type</legend>
-      <div class="pp-type-options">
-        <label class="pp-type">
-          <input type="radio" name="type" value="all" checked />
-          <span>All ({total})</span>
-        </label>
-        {
-          types.map((item) => (
+    {
+      types.length > 1 && (
+        <fieldset class="pp-types">
+          <legend>Project type</legend>
+          <div class="pp-type-options">
             <label class="pp-type">
-              <input type="radio" name="type" value={item.type} />
-              <span>
-                {item.label} ({item.count})
-              </span>
+              <input type="radio" name="type" value="all" checked />
+              <span>All ({total})</span>
             </label>
-          ))
-        }
-      </div>
-    </fieldset>
+            {types.map((item) => (
+              <label class="pp-type">
+                <input type="radio" name="type" value={item.type} />
+                <span>
+                  {item.label} ({item.count})
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )
+    }
   </form>
 
   <p class="pp-count" data-pp-count aria-live="polite">Showing all {total} {noun}.</p>
@@ -58,11 +70,15 @@ const noun = total === 1 ? 'project' : 'projects';
     {
       projects.map((project) => (
         <li class="pp-card" data-type={project.type} data-text={`${project.name} ${project.summary}`.toLowerCase()}>
-          <h2 class="pp-card-title">
+          <h3 class="pp-card-title">
             <a href={project.href}>{project.name}</a>
-          </h2>
-          <p class="pp-card-type">{project.typeLabel}</p>
+          </h3>
+          <p class="pp-card-badges">
+            <Badge text={project.typeLabel} variant="note" />
+            {project.version && <Badge text={project.version} variant="success" />}
+          </p>
           <p class="pp-card-summary">{project.summary}</p>
+          {project.updated && <p class="pp-card-updated">Last change: {project.updated}</p>}
         </li>
       ))
     }
@@ -80,10 +96,11 @@ const noun = total === 1 ? 'project' : 'projects';
   if (form && count && empty) {
     form.hidden = false;
     const update = () => {
-      const query = String(new FormData(form).get('q') ?? '')
+      const values = new FormData(form);
+      const query = String(values.get('q') ?? '')
         .trim()
         .toLowerCase();
-      const type = String(new FormData(form).get('type') ?? 'all');
+      const type = String(values.get('type') ?? 'all');
       let shown = 0;
       for (const card of cards) {
         const matchesType = type === 'all' || card.dataset.type === type;

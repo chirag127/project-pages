@@ -4,7 +4,7 @@ Astro Starlight project site generator for all 8 repo types, using the default S
 
 ## Commands
 
-- Build sample site: `npm run build` (prints `Built 8 projects, <N> project pages, into dist`).
+- Build sample site: `npm run build` (prints `Built 8 projects, <N> project pages, into dist` and the plugin list).
 - Tests: `npm test` (runs `node --test "tests/**/*.test.ts"`, exits 0 with all passing).
 - Lint: `npm run lint` (runs `biome check .`, exits 0 with 0 errors and 0 warnings).
 - Typecheck: `npm run typecheck` (runs `tsc --noEmit`, exits 0 with no output).
@@ -15,8 +15,8 @@ Astro Starlight project site generator for all 8 repo types, using the default S
 - `src/config/`: TypeScript types (`types.ts`) and Ajv validator (`load.ts`).
 - `src/legal/render.ts`: privacy policy and terms generator with `"needs review"` handling.
 - `src/templates/`: registry (`index.ts`), shared helpers (`shared.ts`), types (`types.ts`), and 8 per-type folders (`extension`, `userscript`, `cli`, `library`, `plugin`, `webapp`, `android`, `data`).
-- `src/build/`: Markdown helpers (`markdown.ts`) and Astro site builder (`site.ts`).
-- `app/`: static Starlight shell copied into each build work folder (`ProjectIndex.astro`, layout CSS, `404.md`).
+- `src/build/`: Markdown helpers (`markdown.ts`), base path (`base.ts`), Git (`git.ts`), GitHub API (`github.ts`), README sections (`readme.ts`), extra project pages (`extra-pages.ts`) and the Astro site builder (`site.ts`, writes `astro.config.mjs` into the work folder).
+- `app/`: static Starlight shell copied into each build work folder (`ProjectIndex.astro`, layout CSS).
 - `bin/`: `build-site.ts` CLI.
 - `sample/`: sample target repo covering all 8 types plus a News folder.
 - `tests/`: `node:test` suites for the loader, schema, legal renderer, and site preparation.

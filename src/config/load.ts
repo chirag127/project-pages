@@ -53,6 +53,9 @@ export function isRepoRelativePath(value: string): boolean {
   return !value.split('/').includes('..');
 }
 
+/** Top-level pages every site has. Projects may not use these slugs. */
+export const RESERVED_SLUGS = ['projects', 'compare', 'changelog', '404'];
+
 function checkSemantics(config: SiteConfig): string[] {
   const issues: string[] = [];
   const seen = new Set<string>();
@@ -70,6 +73,9 @@ function checkSemantics(config: SiteConfig): string[] {
     seen.add(project.slug);
     if (config.site.newsDir !== undefined && project.slug === 'news') {
       issues.push(`${where}/slug: "news" is reserved for the news section`);
+    }
+    if (RESERVED_SLUGS.includes(project.slug)) {
+      issues.push(`${where}/slug: "${project.slug}" is reserved for a site page`);
     }
     for (const field of pathFields) {
       const value = project[field];

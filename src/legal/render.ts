@@ -12,6 +12,7 @@
  * renders a visible caution aside instead of a guess. legal.lastUpdated is shown
  * exactly as written and never computed.
  */
+import { withBase } from '../build/base.ts';
 import { aside, escapeMd, mdLink, mdTable } from '../build/markdown.ts';
 import {
   type LegalData,
@@ -318,7 +319,7 @@ function thirdPartySection(project: ProjectConfig, legal: LegalData): Section | 
 }
 
 /** Terms of use body in Markdown. */
-export function renderTerms(project: ProjectConfig, legal: LegalData): string {
+export function renderTerms(project: ProjectConfig, legal: LegalData, base?: string): string {
   const name = escapeMd(project.name);
   const repo = mdLink('the source repository', project.repoUrl);
   // Own public repos are MIT unless the config says otherwise (same default as before).
@@ -372,7 +373,7 @@ export function renderTerms(project: ProjectConfig, legal: LegalData): string {
   sections.push(
     {
       heading: 'Privacy',
-      body: `How ${name} handles data is described in ${mdLink('the privacy policy', `/${project.slug}/privacy/`)}.`,
+      body: `How ${name} handles data is described in ${mdLink('the privacy policy', withBase(base, `/${project.slug}/privacy/`))}.`,
       review: false,
     },
     {

@@ -8,6 +8,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { githubClient } from '../src/build/github.ts';
 import { buildPrepared, PACKAGE_ROOT, prepareSite, shortPath } from '../src/build/site.ts';
 import { ConfigError, configPathFor, loadSiteConfig } from '../src/config/load.ts';
 
@@ -16,7 +17,10 @@ const USAGE = `Usage: node bin/build-site.ts --repo <path> --out <dist> [--confi
   --repo    Target repo. Default: current folder.
   --out     Output folder for the built site. Default: dist.
   --config  Config file. Default: <repo>/site.config.json.
-  --keep    Keep the generated Astro project in .build/ for debugging.`;
+  --keep    Keep the generated Astro project in .build/ for debugging.
+  --strict-links  Fail the build when an internal link is broken.
+
+  Set GITHUB_TOKEN to add GitHub releases to changelogs and a roadmap page from open issues.`;
 
 async function main(): Promise<number> {
   const { values } = parseArgs({
@@ -25,6 +29,7 @@ async function main(): Promise<number> {
       out: { type: 'string', default: 'dist' },
       config: { type: 'string' },
       keep: { type: 'boolean', default: false },
+      'strict-links': { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
     strict: true,
@@ -42,7 +47,17 @@ async function main(): Promise<number> {
   const workDir = join(PACKAGE_ROOT, '.build', `${Date.now()}-${randomBytes(4).toString('hex')}`);
   mkdirSync(workDir, { recursive: true });
   try {
-    const site = await prepareSite({ config, repoRoot, workDir, outDir });
+    const token = process.env.GITHUB_TOKEN?.trim();
+    const github = token ? githubClient(token, message => console.warn(`warning: ${message}`)) : undefined;
+    const site = await prepareSite({
+      config,
+      repoRoot,
+      workDir,
+      outDir,
+      configFile,
+      github,
+      strictLinks: values['strict-links'],
+    });
     for (const project of site.projects) {
       if (project.needsReview.length > 0) {
         console.warn(`warning: ${project.slug}: legal fields marked "needs review": ${project.needsReview.join(', ')}`);
@@ -51,6 +66,7 @@ async function main(): Promise<number> {
     await buildPrepared(site);
     const pageCount = site.projects.reduce((sum, project) => sum + project.pages.length, 0);
     console.log(`Built ${site.projects.length} projects, ${pageCount} project pages, into ${shortPath(outDir)}`);
+    console.log(`Starlight plugins: ${site.plugins.join(', ')}`);
   } finally {
     if (values.keep) {
       console.log(`Kept work folder: ${shortPath(workDir)}`);

@@ -28,6 +28,11 @@ export interface PageSpec {
   /** Extra Starlight frontmatter fields. */
   frontmatter?: Record<string, unknown>;
   assets?: PageAsset[];
+  /**
+   * Absolute path of the repo file the page text comes from. Used for the
+   * "Edit page" link and the "Last updated" date. Default: the site config.
+   */
+  sourceFile?: string;
 }
 
 export interface TemplateContext {

@@ -109,6 +109,8 @@ jobs:
         with:
           path: site-repo
           submodules: ${{ inputs.submodules }}
+          # Full history and tags: page dates come from the last commit, and changelogs fall back to tags.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Check out project-pages
@@ -134,6 +136,9 @@ jobs:
       # resolves its packages from there, so the build fails from any other folder.
       - name: Build the site
         working-directory: project-pages
+        env:
+          # Read-only: GitHub releases for changelogs, open milestones and issues for roadmaps.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           repo="$GITHUB_WORKSPACE/site-repo"

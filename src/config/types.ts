@@ -132,6 +132,8 @@ export interface SiteInfo {
   description: string;
   url?: string;
   repoUrl?: string;
+  /** Path the site is served under, for example "/userscripts". Default: the site root. */
+  base?: string;
   /** Repo-relative folder of news posts for starlight-blog. */
   newsDir?: string;
 }
