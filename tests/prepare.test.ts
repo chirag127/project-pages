@@ -31,5 +31,11 @@ describe('prepareSite', () => {
 
     const unitCalc = prepared.projects.find(project => project.slug === 'unit-calc');
     assert.deepEqual(unitCalc?.needsReview, ['dataSent']);
+
+    assert.equal(existsSync(join(workDir, 'src', 'styles', 'clear-paper.css')), false);
+    assert.equal(existsSync(join(workDir, 'src', 'components', 'overrides', 'ThemeProvider.astro')), false);
+    assert.equal(existsSync(join(workDir, 'src', 'components', 'overrides', 'ThemeSelect.astro')), false);
+    const projectIndexCss = readFileSync(join(workDir, 'src', 'styles', 'project-index.css'), 'utf8');
+    assert.doesNotMatch(projectIndexCss, /--cp-/);
   });
 });

@@ -258,19 +258,8 @@ export async function prepareSite(options: PrepareOptions): Promise<PreparedSite
         ...(config.site.repoUrl
           ? { social: [{ icon: 'github', label: 'Source code', href: config.site.repoUrl }] }
           : {}),
-        customCss: [
-          '@fontsource/atkinson-hyperlegible-next/400.css',
-          '@fontsource/atkinson-hyperlegible-next/700.css',
-          '@fontsource/atkinson-hyperlegible-mono/400.css',
-          '@fontsource/atkinson-hyperlegible-mono/700.css',
-          './src/styles/clear-paper.css',
-          './src/styles/project-index.css',
-        ],
-        components: {
-          ThemeProvider: './src/components/overrides/ThemeProvider.astro',
-          ThemeSelect: './src/components/overrides/ThemeSelect.astro',
-        },
-        expressiveCode: { themes: ['github-light'], useStarlightDarkModeSwitch: false },
+        // Default Starlight theme with its light and dark switch. Only the home page list adds layout CSS.
+        customCss: ['./src/styles/project-index.css'],
         sidebar: sidebarFor(prepared, hasNews),
         plugins: hasNews
           ? [

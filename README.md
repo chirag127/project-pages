@@ -1,6 +1,6 @@
 # project-pages
 
-Project sites for every repo type. Built with Astro Starlight, `starlight-blog` when a repo has news, and the Clear Paper light theme.
+Project sites for every repo type. Built with Astro Starlight (default theme with light and dark modes) and `starlight-blog` when a repo has news.
 
 One `site.config.json` in a target repo builds one combined site with a home page (search and type filters) and a page set per project. Umbrella repos stay under the Cloudflare Pages project limit by building all their projects into one site.
 
@@ -43,14 +43,6 @@ Privacy policy and terms are generated from each project's `legal` object (`last
 ## Templates
 
 Each project type has its own folder under `src/templates/<type>/index.ts`. It exports `pages(ctx)` returning a list of `PageSpec` entries. Shared helpers live in `src/templates/shared.ts`.
-
-## Clear Paper theme
-
-`app/src/styles/clear-paper.css` holds the light-only Clear Paper Starlight theme. Once `../clear-paper/web/starlight-theme.css` is published, run:
-
-```sh
-npm run sync-theme
-```
 
 ## Deploy on Cloudflare Pages
 

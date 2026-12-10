@@ -1,4 +1,4 @@
-/* Home page project list. Uses only Clear Paper variables. */
+/* Home page project list. Layout only; colours come from Starlight's own variables, so light and dark both work. */
 .pp-index {
   margin-block-start: 2rem;
 }
@@ -17,23 +17,23 @@
 
 .pp-field label,
 .pp-types legend {
-  font-weight: 700;
-  color: var(--cp-foreground);
+  font-weight: 600;
+  color: var(--sl-color-white);
 }
 
 .pp-field input {
-  min-height: 3.5rem;
-  padding-inline: 1rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
   font: inherit;
-  color: var(--cp-foreground);
-  background-color: var(--cp-card);
-  border: 1px solid var(--cp-border-control);
+  color: var(--sl-color-white);
+  background-color: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-gray-4);
   border-radius: 0.25rem;
 }
 
 .pp-hint {
   margin: 0;
-  color: var(--cp-muted-text);
+  color: var(--sl-color-gray-3);
 }
 
 .pp-types {
@@ -53,31 +53,30 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 3rem;
-  padding-inline: 1rem;
-  color: var(--cp-foreground);
-  background-color: var(--cp-card);
-  border: 1px solid var(--cp-border-control);
+  min-height: 2.5rem;
+  padding-inline: 0.75rem;
+  color: var(--sl-color-white);
+  border: 1px solid var(--sl-color-gray-5);
   border-radius: 0.25rem;
   cursor: pointer;
 }
 
 .pp-type:has(input:checked) {
-  background-color: var(--cp-accent);
-  border-color: var(--cp-foreground);
-  font-weight: 700;
+  background-color: var(--sl-color-accent-low);
+  border-color: var(--sl-color-accent);
+  font-weight: 600;
 }
 
 .pp-type input {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1rem;
+  height: 1rem;
   margin: 0;
-  accent-color: var(--cp-primary);
+  accent-color: var(--sl-color-accent);
 }
 
 .pp-count,
 .pp-empty {
-  color: var(--cp-muted-text);
+  color: var(--sl-color-gray-3);
 }
 
 .pp-cards {
@@ -91,8 +90,7 @@
 
 .pp-card {
   padding: 1.25rem;
-  background-color: var(--cp-card);
-  border: 1px solid var(--cp-border);
+  border: 1px solid var(--sl-color-gray-5);
   border-radius: 0.5rem;
 }
 
@@ -102,21 +100,19 @@
 
 .pp-card-title {
   margin: 0;
-  font-size: 1.375rem;
+  font-size: var(--sl-text-h4);
   line-height: 1.3;
 }
 
 .pp-card-title a {
   display: inline-block;
-  min-height: 3rem;
-  padding-block: 0.5rem;
-  color: var(--cp-primary);
+  padding-block: 0.25rem;
+  color: var(--sl-color-text-accent);
   text-decoration: none;
 }
 
 .pp-card-title a:hover,
 .pp-card-title a:focus-visible {
-  color: var(--cp-primary-hover);
   text-decoration: underline;
 }
 
@@ -124,13 +120,13 @@
   display: inline-block;
   margin: 0;
   padding: 0.125rem 0.5rem;
-  color: var(--cp-foreground);
-  background-color: var(--cp-muted);
+  color: var(--sl-color-white);
+  background-color: var(--sl-color-gray-6);
   border-radius: 0.25rem;
-  font-size: 1rem;
+  font-size: var(--sl-text-sm);
 }
 
 .pp-card-summary {
   margin: 0.75rem 0 0;
-  color: var(--cp-foreground);
+  color: var(--sl-color-gray-2);
 }

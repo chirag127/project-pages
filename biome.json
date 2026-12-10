@@ -26,14 +26,6 @@
           "correctness": { "noUnusedVariables": "off" }
         }
       }
-    },
-    {
-      "includes": ["app/src/styles/clear-paper.css"],
-      "linter": {
-        "rules": {
-          "complexity": { "noImportantStyles": "off" }
-        }
-      }
     }
   ],
   "assist": { "actions": { "source": { "organizeImports": "on" } } }
