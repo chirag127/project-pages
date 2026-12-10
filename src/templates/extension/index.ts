@@ -25,6 +25,7 @@
  * The manifest is read from ctx.projectRoot: see ./manifest.ts.
  */
 import { basename } from 'node:path';
+import { blobUrlFor } from '../../build/extra-pages.ts';
 import { aside, escapeMd, mdLink } from '../../build/markdown.ts';
 import { TYPE_LABELS } from '../../config/types.ts';
 import {
@@ -397,9 +398,11 @@ function permissionsPage(
 
   const sections: string[] = [];
   if (manifest) {
+    const manifestFile = resolveInRepo(ctx.projectRoot, manifest.path);
     const sourceLink = mdLink(
       manifest.path,
-      `${repoBase(ctx)}/blob/HEAD/${[project.path, manifest.path].filter(Boolean).join('/')}`,
+      blobUrlFor(ctx, manifestFile) ??
+        `${repoBase(ctx)}/blob/HEAD/${[project.path, manifest.path].filter(Boolean).join('/')}`,
     );
     sections.push(
       `Browsers ask you to allow these when you install ${name}. This list is read from ${sourceLink}.`,

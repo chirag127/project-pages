@@ -515,15 +515,13 @@ export async function prepareSite(options: PrepareOptions): Promise<PreparedSite
   const hasNews = config.site.newsDir !== undefined;
   if (config.site.newsDir !== undefined) copyNews(repoRoot, config.site.newsDir, docsDir);
 
+  // Site pages belong to the site repo, not to the first project.
+  const firstProject = config.projects[0] as SiteConfig['projects'][number];
+  const siteProject = config.site.repoUrl ? { ...firstProject, repoUrl: config.site.repoUrl } : firstProject;
   const siteMeta = metaFields({
     editUrl: options.configFile
       ? editUrlFor(
-          {
-            site: config.site,
-            project: config.projects[0] as SiteConfig['projects'][number],
-            repoRoot,
-            projectRoot: repoRoot,
-          },
+          { site: config.site, project: siteProject, repoRoot, projectRoot: repoRoot },
           resolve(options.configFile),
         )
       : undefined,

@@ -11,10 +11,10 @@
  * - support: the shared support page, when the template has none.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { supportPage } from '../templates/shared.ts';
 import type { PageSpec, TemplateContext } from '../templates/types.ts';
-import { gitTags, gitToplevel, isRepoRoot, repoRelative, samePath, trackedFiles } from './git.ts';
+import { gitTags, gitToplevel, headCommit, isRepoRoot, repoRelative, samePath, trackedFiles } from './git.ts';
 import type { GitHubData, Release, Roadmap } from './github.ts';
 import { escapeMd, mdLink } from './markdown.ts';
 import { normalizeHeading, splitSections } from './readme.ts';
@@ -101,6 +101,17 @@ export function sourceLink(ctx: TemplateContext, file: string): { repo: string; 
   return undefined;
 }
 
+/**
+ * URL of a repo file on GitHub at the commit that is checked out, so the link
+ * matches the content the page was built from (a submodule may be pinned).
+ */
+export function blobUrlFor(ctx: TemplateContext, file: string): string | undefined {
+  const link = sourceLink(ctx, file);
+  if (!link) return undefined;
+  const ref = headCommit(dirname(file)) ?? 'HEAD';
+  return `${link.repo}/blob/${ref}/${link.path.split('/').map(encodeURIComponent).join('/')}`;
+}
+
 /** "Edit page" URL on GitHub for a repo file. */
 export function editUrlFor(ctx: TemplateContext, file: string): string | undefined {
   const link = sourceLink(ctx, file);
@@ -135,8 +146,10 @@ function readmePages(ctx: TemplateContext, have: Set<string>): PageSpec[] {
   const folder = link ? link.path.split('/').slice(0, -1).join('/') : '';
   const prefix = folder === '' ? '' : `${folder}/`;
   const repo = link?.repo ?? ctx.project.repoUrl.replace(/\/+$/, '');
-  const blobBase = `${repo}/blob/HEAD/${prefix}`;
-  const rawBase = `${repo}/raw/HEAD/${prefix}`;
+  // Link to the checked-out commit: a pinned submodule may differ from the default branch.
+  const ref = headCommit(dirname(file)) ?? 'HEAD';
+  const blobBase = `${repo}/blob/${ref}/${prefix}`;
+  const rawBase = `${repo}/raw/${ref}/${prefix}`;
   const { sections } = splitSections(readFileSync(file, 'utf8'));
   const readmeLink = mdLink('README', `${blobBase}${file.split(/[\\/]/).pop() ?? 'README.md'}`);
   const pages: PageSpec[] = [];

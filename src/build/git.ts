@@ -44,6 +44,12 @@ export function isRepoRoot(dir: string): boolean {
   return samePath(gitToplevel(dir), dir);
 }
 
+/** Full SHA of the commit checked out in the repo (or submodule) that holds dir. */
+export function headCommit(dir: string): string | undefined {
+  const out = run(resolve(dir), ['rev-parse', 'HEAD'])?.trim();
+  return out && /^[0-9a-f]{40}$/.test(out) ? out : undefined;
+}
+
 /** Date of the last commit that touched a file or folder, as YYYY-MM-DD. */
 export function lastCommitDate(path: string): string | undefined {
   if (!existsSync(path)) return undefined;

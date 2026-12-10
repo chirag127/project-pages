@@ -135,6 +135,10 @@ describe('prepareSite: site pages, plugins and base', () => {
       read('tab-tidy/install.mdx'),
       /editUrl: https:\/\/github\.com\/chirag127\/project-pages\/edit\/HEAD\/sample\/site\.config\.json/,
     );
+    assert.match(
+      read('projects.md'),
+      /editUrl: https:\/\/github\.com\/chirag127\/project-pages\/edit\/HEAD\/sample\/site\.config\.json/,
+    );
 
     const astro = readFileSync(join(workDir, 'astro.config.mjs'), 'utf8');
     assert.match(astro, /"base": "\/sample"/);
