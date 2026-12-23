@@ -106,9 +106,9 @@ export function screenshotsMarkdown(ctx: TemplateContext): { body: string; asset
       const name = `${index + 1}-${basename(from)}`;
       const to = `${ctx.project.slug}/screenshots/${name}`;
       assets.push({ from, to });
-      src = assetUrl(ctx, to);
+      src = assetUrl(ctx, to).split('/').map(encodeURIComponent).join('/');
     }
-    const image = `![${escapeMd(shot.alt)}](${encodeURI(src)})`;
+    const image = `![${escapeMd(shot.alt)}](${src})`;
     return shot.caption ? `${image}\n\n${escapeMd(shot.caption)}` : image;
   });
   return { body: blocks.join('\n\n'), assets };
