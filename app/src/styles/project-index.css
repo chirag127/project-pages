@@ -1,4 +1,55 @@
-/* Layout only. Colours come from Starlight's own variables, so light and dark both work. */
+/* Keep Starlight's documentation layout above the static foundation's native rules. */
+@layer theme, base, components, utilities, starlight;
+@import '../../public/assets/oriz-design.css';
+
+/* The existing Starlight theme control remains the source of truth for both themes. */
+html.oriz-static {
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-color-white: var(--foreground);
+  --sl-color-black: var(--background);
+  --sl-color-gray-1: var(--foreground);
+  --sl-color-gray-2: var(--foreground);
+  --sl-color-gray-3: var(--muted-foreground);
+  --sl-color-gray-4: var(--muted-foreground);
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--muted);
+  --sl-color-gray-7: var(--background);
+  --sl-color-accent-low: var(--muted);
+  --sl-color-accent: var(--primary);
+  --sl-color-accent-high: var(--foreground);
+  --sl-color-text: var(--foreground);
+  --sl-color-text-accent: var(--primary);
+  --sl-color-text-invert: var(--primary-foreground);
+  --sl-color-bg: var(--background);
+  --sl-color-bg-nav: var(--background);
+  --sl-color-bg-sidebar: var(--background);
+  --sl-color-bg-inline-code: var(--muted);
+  --sl-color-bg-accent: var(--primary);
+  --sl-color-hairline-light: var(--border);
+  --sl-color-hairline: var(--border);
+  --sl-color-hairline-shade: var(--border);
+  --sl-color-blue-low: var(--muted);
+  --sl-color-blue: var(--primary);
+  --sl-color-blue-high: var(--foreground);
+  --sl-color-green-low: var(--muted);
+  --sl-color-green: var(--primary);
+  --sl-color-green-high: var(--foreground);
+  --sl-color-purple-low: var(--muted);
+  --sl-color-purple: var(--primary);
+  --sl-color-purple-high: var(--foreground);
+  --sl-color-orange-low: var(--muted);
+  --sl-color-orange: var(--primary);
+  --sl-color-orange-high: var(--foreground);
+  --sl-color-red-low: var(--muted);
+  --sl-color-red: var(--destructive);
+  --sl-color-red-high: var(--foreground);
+}
+
+/* Starlight's sidebar and table of contents are vertical lists, not static-site navigation bars. */
+html.oriz-static nav :where(ul, ol) {
+  display: block;
+}
 
 /* Badges use the body font, not Starlight's default code font. */
 .sl-badge {
@@ -14,6 +65,7 @@
 
 /* Home page project list. */
 .pp-index {
+  min-width: 0;
   margin-block-start: 2rem;
 }
 
@@ -26,6 +78,7 @@
 .pp-field {
   display: grid;
   gap: 0.5rem;
+  min-width: 0;
   max-width: 36rem;
 }
 
@@ -41,9 +94,13 @@
 }
 
 .pp-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   min-height: 2.75rem;
   padding-inline: 0.75rem;
   font: inherit;
+  font-size: 1rem;
   color: var(--sl-color-white);
   background-color: var(--sl-color-gray-6);
   border: 1px solid var(--sl-color-gray-4);
@@ -56,6 +113,7 @@
 }
 
 .pp-types {
+  min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
@@ -69,24 +127,41 @@
 }
 
 .pp-type {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.5rem;
-  padding-inline: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
   color: var(--sl-color-white);
   border: 1px solid var(--sl-color-gray-5);
   border-radius: 0.25rem;
+  line-height: 1.4;
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pp-type span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pp-type:hover {
+  background-color: var(--sl-color-gray-6);
+  border-color: var(--sl-color-gray-3);
 }
 
 .pp-type:has(input:checked) {
+  color: var(--sl-color-white);
   background-color: var(--sl-color-accent-low);
   border-color: var(--sl-color-accent);
   font-weight: 600;
 }
 
 .pp-type input {
+  flex-shrink: 0;
   width: 1rem;
   height: 1rem;
   margin: 0;
@@ -96,6 +171,11 @@
 .pp-count,
 .pp-empty {
   color: var(--sl-color-gray-3);
+  overflow-wrap: anywhere;
+}
+
+.pp-count {
+  font-variant-numeric: tabular-nums;
 }
 
 .pp-cards {
@@ -108,12 +188,17 @@
 }
 
 .pp-card {
+  min-width: 0;
   padding: 1.25rem;
+  color: var(--card-foreground, var(--sl-color-white));
+  background: var(--card, var(--sl-color-bg));
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-xl, 0.5rem);
 }
 
-.pp-card[hidden] {
+.pp-filters[hidden],
+.pp-card[hidden],
+.pp-empty[hidden] {
   display: none;
 }
 
@@ -121,18 +206,30 @@
   margin: 0;
   font-size: var(--sl-text-h4);
   line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .pp-card-title a {
   display: inline-block;
+  max-width: 100%;
   padding-block: 0.25rem;
   color: var(--sl-color-text-accent);
   text-decoration: none;
+  text-underline-offset: 0.2em;
+  touch-action: manipulation;
 }
 
 .pp-card-title a:hover,
 .pp-card-title a:focus-visible {
   text-decoration: underline;
+}
+
+.pp-field input:focus-visible,
+.pp-type:has(input:focus-visible),
+.pp-card-title a:focus-visible {
+  outline: 2px solid var(--ring, var(--sl-color-white));
+  outline-offset: 3px;
 }
 
 .pp-card-badges {
@@ -142,13 +239,23 @@
   margin: 0.25rem 0 0;
 }
 
+.pp-card-badges .sl-badge {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .pp-card-updated {
   margin: 0.5rem 0 0;
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
+  overflow-wrap: anywhere;
 }
 
 .pp-card-summary {
   margin: 0.75rem 0 0;
   color: var(--sl-color-gray-2);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }

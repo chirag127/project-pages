@@ -1,0 +1,14 @@
+---
+import StarlightThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
+---
+
+<StarlightThemeProvider />
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('oriz-static');
+    const syncTheme = () => root.classList.toggle('dark', root.dataset.theme === 'dark');
+    syncTheme();
+    new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>

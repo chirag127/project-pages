@@ -36,7 +36,7 @@ const noun = total === 1 ? 'project' : 'projects';
         name="q"
         type="search"
         autocomplete="off"
-        placeholder="Type a name or a word, for example: copy"
+        placeholder="For example, copy…"
         aria-describedby="pp-search-hint"
       />
       <p id="pp-search-hint" class="pp-hint">Matches project names and summaries.</p>
@@ -64,12 +64,12 @@ const noun = total === 1 ? 'project' : 'projects';
     }
   </form>
 
-  <p class="pp-count" data-pp-count aria-live="polite">Showing all {total} {noun}.</p>
+  <p class="pp-count" data-pp-count aria-live="polite" aria-atomic="true">Showing all {total} {noun}.</p>
 
-  <ul class="pp-cards">
+  <ul class="pp-cards oriz-grid">
     {
       projects.map((project) => (
-        <li class="pp-card" data-type={project.type} data-text={`${project.name} ${project.summary}`.toLowerCase()}>
+        <li class="pp-card oriz-card" data-type={project.type} data-text={`${project.name} ${project.summary}`.toLowerCase()}>
           <h3 class="pp-card-title">
             <a href={project.href}>{project.name}</a>
           </h3>
@@ -84,7 +84,7 @@ const noun = total === 1 ? 'project' : 'projects';
     }
   </ul>
 
-  <p class="pp-empty" data-pp-empty hidden>No projects match. Clear the search or choose "All".</p>
+  <p class="pp-empty" data-pp-empty hidden>No projects match. Clear the search or choose “All”.</p>
 </div>
 
 <script>

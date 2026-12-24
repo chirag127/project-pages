@@ -2,8 +2,8 @@
  * Helpers shared by every template. Templates in src/templates/<type>/ call these
  * and add their own type-specific pages.
  */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { basename, extname, isAbsolute, join, relative, resolve } from 'node:path';
+import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parse } from 'yaml';
 import { withBase } from '../build/base.ts';
 import { escapeMd, mdLink, splitFrontmatter, takeH1 } from '../build/markdown.ts';
@@ -11,13 +11,21 @@ import { TYPE_LABELS } from '../config/types.ts';
 import { contactUrl, renderPrivacy, renderTerms } from '../legal/render.ts';
 import type { PageAsset, PageSpec, TemplateContext } from './types.ts';
 
-/** Resolve a repo-relative path and refuse paths that leave the repo. */
-export function resolveInRepo(repoRoot: string, path: string): string {
-  const absolute = resolve(repoRoot, path);
+function assertInRepo(repoRoot: string, absolute: string, path: string): void {
   const rel = relative(repoRoot, absolute);
-  if (rel.startsWith('..') || isAbsolute(rel)) {
+  if (rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel)) {
     throw new Error(`Path leaves the repo: ${path}`);
   }
+}
+
+/** Resolve a repo-relative path and refuse lexical or linked paths outside the repo. */
+export function resolveInRepo(repoRoot: string, path: string): string {
+  const absolute = resolve(repoRoot, path);
+  assertInRepo(repoRoot, absolute, path);
+  // Missing files remain valid paths, but their existing parents must also be contained.
+  let existing = absolute;
+  while (!lstatSync(existing, { throwIfNoEntry: false })) existing = dirname(existing);
+  assertInRepo(realpathSync(repoRoot), realpathSync(existing), path);
   return absolute;
 }
 
@@ -140,16 +148,27 @@ function slugifySegment(segment: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-function listMarkdownFiles(dir: string): string[] {
+function listMarkdownFiles(repoRoot: string, dir: string): string[] {
+  const canonicalRoot = realpathSync(repoRoot);
+  const ancestors = new Set<string>();
   const files: string[] = [];
-  for (const entry of readdirSync(dir).sort()) {
-    const full = join(dir, entry);
-    if (statSync(full).isDirectory()) {
-      files.push(...listMarkdownFiles(full));
-    } else if (['.md', '.mdx'].includes(extname(entry).toLowerCase())) {
-      files.push(full);
+  function walk(logicalDir: string, canonicalDir: string): void {
+    assertInRepo(canonicalRoot, canonicalDir, logicalDir);
+    if (ancestors.has(canonicalDir)) throw new Error(`Directory cycle: ${logicalDir}`);
+    ancestors.add(canonicalDir);
+    for (const entry of readdirSync(canonicalDir).sort()) {
+      const full = join(logicalDir, entry);
+      const canonical = realpathSync(join(canonicalDir, entry));
+      assertInRepo(canonicalRoot, canonical, full);
+      if (statSync(canonical).isDirectory()) {
+        walk(full, canonical);
+      } else if (['.md', '.mdx'].includes(extname(entry).toLowerCase())) {
+        files.push(full);
+      }
     }
+    ancestors.delete(canonicalDir);
   }
+  walk(dir, realpathSync(dir));
   return files;
 }
 
@@ -165,12 +184,12 @@ export function docsPages(ctx: TemplateContext, order = 50): PageSpec[] {
   if (!existsSync(root)) {
     throw new Error(`${ctx.project.slug}: docsDir not found: ${dir}`);
   }
-  return listMarkdownFiles(root).map((file, index) => {
+  return listMarkdownFiles(ctx.repoRoot, root).map((file, index) => {
     const ext = extname(file).toLowerCase();
     const rel = relative(root, file).replace(/\\/g, '/').slice(0, -ext.length);
     const segments = rel.split('/').map(slugifySegment);
     if (segments[segments.length - 1] === 'index') segments.pop();
-    const { data, body } = splitFrontmatter(readFileSync(file, 'utf8'));
+    const { data, body } = splitFrontmatter(readFileSync(resolveInRepo(ctx.repoRoot, file), 'utf8'));
     const meta = (data ? parse(data) : {}) as Record<string, unknown> | null;
     const fields = { ...(meta ?? {}) };
     const h1 = takeH1(body);

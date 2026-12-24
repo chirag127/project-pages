@@ -594,9 +594,12 @@ export async function prepareSite(options: PrepareOptions): Promise<PreparedSite
     title: config.site.title,
     description: config.site.description,
     social,
-    // Default Starlight theme with its light and dark switch. The CSS file adds layout only.
+    // Preserve Starlight's layout and theme switch while sharing the Oriz foundation.
     customCss: ['./src/styles/project-index.css'],
-    components: { MarkdownContent: './src/components/MarkdownContent.astro' },
+    components: {
+      MarkdownContent: './src/components/MarkdownContent.astro',
+      ThemeProvider: './src/components/OrizThemeBridge.astro',
+    },
     // Dates come from each page's frontmatter (the last commit of its source file).
     lastUpdated: false,
     pagination: true,
