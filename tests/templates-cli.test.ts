@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { configPathFor, loadSiteConfig } from '../src/config/load.ts';
-import type { ProjectConfig } from '../src/config/types.ts';
+import type { InstallCommand, ProjectConfig } from '../src/config/types.ts';
 import { pages } from '../src/templates/cli/index.ts';
 import { codeBlock, inlineCode, jsxString, latestRelease } from '../src/templates/cli/mdx.ts';
 import type { PageSpec, TemplateContext } from '../src/templates/types.ts';
@@ -174,6 +174,18 @@ describe('cli template with full details', () => {
       /"x" is listed twice/,
     );
     assert.throws(() => pages(contextWith({ details: { bin: 'two words' } })), /single command name/);
+  });
+
+  test('rejects an install command that lacks a command field', () => {
+    assert.throws(
+      () =>
+        pages(
+          contextWith({
+            install: { commands: [{ label: 'oops' } as InstallCommand] },
+          }),
+        ),
+      /install\.commands\[0\]\.command must be a non-empty string/,
+    );
   });
 
   test('adds privacy and terms when legal data is set', () => {

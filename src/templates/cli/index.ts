@@ -35,6 +35,7 @@
  * The template reads <projectRoot>/package.json for "bin" and "engines.node" when it exists.
  */
 import { aside, escapeMd, mdLink, mdTable } from '../../build/markdown.ts';
+import type { ProjectConfig } from '../../config/types.ts';
 import { TYPE_LABELS } from '../../config/types.ts';
 import {
   changelogPage,
@@ -403,7 +404,19 @@ function changelogOrFallback(ctx: TemplateContext): PageSpec {
   };
 }
 
+/** Fail clearly when an install command is missing its required command field. */
+function validateInstallCommands(project: ProjectConfig): void {
+  const commands = project.install?.commands;
+  if (!commands) return;
+  for (const [index, item] of commands.entries()) {
+    if (!item || typeof item.command !== 'string' || item.command.trim() === '') {
+      throw new Error(`${project.slug}: install.commands[${index}].command must be a non-empty string`);
+    }
+  }
+}
+
 export function pages(ctx: TemplateContext): PageSpec[] {
+  validateInstallCommands(ctx.project);
   const details = readCliDetails(ctx);
   const docs = docsPages(ctx, ORDER.docs);
   const landing = docsLanding(ctx, docs);
