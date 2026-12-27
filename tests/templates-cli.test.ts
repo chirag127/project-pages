@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { configPathFor, loadSiteConfig } from '../src/config/load.ts';
-import type { ProjectConfig } from '../src/config/types.ts';
+import type { InstallCommand, ProjectConfig } from '../src/config/types.ts';
 import { pages } from '../src/templates/cli/index.ts';
 import { codeBlock, inlineCode, jsxString, latestRelease } from '../src/templates/cli/mdx.ts';
 import type { PageSpec, TemplateContext } from '../src/templates/types.ts';
@@ -148,6 +148,29 @@ describe('cli template with full details', () => {
     assert.match(byslug(list, 'install').body, /Install steps are not listed yet/);
     assert.match(byslug(list, 'commands').body, /No commands are listed yet/);
     assert.match(byslug(list, 'docs').body, /\(https:\/\/github\.com\/a\/tool#readme\)/);
+  });
+
+  test('home page does not crash when an install command has no command', () => {
+    const list = pages(contextWith({ install: { commands: [{ label: 'Noop' } as InstallCommand] } }));
+    assert.match(byslug(list, '').body, /with \[the install guide\]/);
+  });
+
+  test('install page does not crash when an install command has no command', () => {
+    const list = pages(contextWith({ install: { commands: [{ label: 'Noop' } as InstallCommand] } }));
+    assert.match(byslug(list, 'install').body, /Install steps are not listed yet/);
+  });
+
+  test('install page skips command entries with no command', () => {
+    const list = pages(
+      contextWith({
+        install: {
+          commands: [{ label: 'A' } as InstallCommand, { command: 'npm install -g @scope/tool', label: 'npm' }],
+        },
+      }),
+    );
+    const install = byslug(list, 'install');
+    assert.match(install.body, /npm install -g @scope\/tool/);
+    assert.doesNotMatch(install.body, /Noop/);
   });
 
   test('rejects bad details with the field path', () => {

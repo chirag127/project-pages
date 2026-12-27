@@ -126,7 +126,7 @@ function featureCards(details: CliDetails): string {
 
 function quickStart(ctx: TemplateContext, details: CliDetails): string {
   const steps: string[] = [];
-  const install = ctx.project.install?.commands?.[0];
+  const install = ctx.project.install?.commands?.find(item => item.command);
   if (install) {
     steps.push(`1. Install ${escapeMd(ctx.project.name)}:\n\n${codeBlock(install.command, 'sh', '   ')}`);
   } else {
@@ -219,7 +219,7 @@ function installPage(ctx: TemplateContext, details: CliDetails): PageSpec {
     parts.push(aside('note', 'Before you start', details.requirements.map(item => `- ${escapeMd(item)}`).join('\n')));
   }
 
-  const commands = install?.commands ?? [];
+  const commands = (install?.commands ?? []).filter(item => item.command);
   if (commands.length > 0) {
     parts.push('## Install');
     if (commands.length === 1 && commands[0]) {
