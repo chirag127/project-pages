@@ -29,4 +29,17 @@ describe('site.config.schema.json', () => {
       'permissions',
     ]);
   });
+
+  test('requires only title and description at the site level', () => {
+    assert.deepEqual(schema.$defs.site.required, ['title', 'description']);
+  });
+
+  test('validates the site base path pattern', () => {
+    assert.equal(schema.$defs.site.properties.base.pattern, '^(/[A-Za-z0-9._~-]+)*/?$');
+  });
+
+  test('uses the httpsUrl pattern for site url and repoUrl', () => {
+    assert.equal(schema.$defs.site.properties.url.$ref, '#/$defs/httpsUrl');
+    assert.equal(schema.$defs.site.properties.repoUrl.$ref, '#/$defs/httpsUrl');
+  });
 });
