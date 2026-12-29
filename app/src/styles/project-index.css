@@ -1,6 +1,6 @@
 /* Keep Starlight's documentation layout above the static foundation's native rules. */
 @layer theme, base, components, utilities, starlight;
-@import '../../public/assets/oriz-design.css';
+@import '@chirag127/oriz-theme/static.css';
 
 /* The existing Starlight theme control remains the source of truth for both themes. */
 html.oriz-static {

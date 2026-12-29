@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
+    "@chirag127/oriz-theme": "file:vendor/chirag127-oriz-theme-0.1.0.tgz",
     "ajv": "^8.20.0",
     "astro": "^7.4.14",
     "starlight-blog": "^0.31.1",
